@@ -1,0 +1,11 @@
+def generate_report(self) -> dict:
+    """Generate a comprehensive structured report of the analysis."""
+    return {
+        "sample_weight_g": round(self.sample_weight, 4),
+        "extracted_oil_g": round(getattr(self, "extracted_oil", 0.0), 4),
+        "residue_after_extraction_g": round(getattr(self, "residue_after_extraction", 0.0), 4),
+        "dried_residue_g": round(getattr(self, "dried_residue", 0.0), 4),
+        "ash_weight_g": round(self.ash_weight, 4),
+        "ash_content_percent": round(self.ash_content, 2),
+        "quality_status": getattr(self, "quality_status", "NOT_EVALUATED")
+    }
